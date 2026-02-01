@@ -1,0 +1,20 @@
+import RPi.GPIO as GPIO
+import time
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
+ledPin = 13
+buttonPin = 21
+GPIO.setup(ledPin, GPIO.OUT)
+GPIO.setup(buttonPin, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+ledState = False
+def updateLED():
+  global ledState
+  if GPIO.input(buttonPin) == GPIO.LOW:
+    ledState = not ledState
+    GPIO.output(ledPin, ledState)
+    time.sleep(0.25)
+try:
+  while True:
+    updateLED()
+except KeyBoInterrupt:
+     GPIO.cleanup()
